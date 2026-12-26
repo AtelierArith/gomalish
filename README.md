@@ -32,7 +32,7 @@ This project is under construction. You will find that the development of this p
 ```console
 $ git clone https://github.com/AtelierArith/gomalish && cd gomalish
 $ make # to build Docker image
-$ docker-compose run --rm julia julia -e 'using Pkg; Pkg.build(); Pkg.test()'
+$ docker compose run --rm julia julia -e 'using Pkg; Pkg.build(); Pkg.test()'
 ```
 
 # Developer workflow basics
@@ -53,7 +53,7 @@ $ make
 - Open a Docker container via:
 
 ```console
-$ docker-compose run --rm julia bash
+$ docker compose run --rm julia bash
 root@gomagoma99:/work#
 ```
 

@@ -15,6 +15,9 @@ RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y \
 
 # Use Julia 1.10 so the container can resolve current CxxWrap releases.
 COPY --from=julia_lts /usr/local/julia /usr/local/julia
+# Build monolish and the CxxWrap module with the same GNU toolchain as
+# the native Julia CI jobs. The base image sets CC and CXX to Clang.
+ENV CC=gcc CXX=g++
 ENV PATH="/usr/local/julia/bin:${PATH}"
 
 # Install basic packages on default environment
