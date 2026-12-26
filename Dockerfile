@@ -1,3 +1,5 @@
+FROM julia:1.10 AS julia_lts
+
 FROM ghcr.io/ricosjp/monolish/oss:0.16.3
 
 RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y \
@@ -11,11 +13,9 @@ RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y \
     && \
     apt-get clean && rm -rf /var/cache/apt/archives/* /var/lib/apt/lists/* # clean up
 
-# Install Julia via jill.sh
-# https://github.com/abelsiqueira/jill
-RUN wget https://raw.githubusercontent.com/abelsiqueira/jill/main/jill.sh && \
-    /bin/bash jill.sh --version 1.8.0 --yes && \
-    rm jill.sh
+# Use Julia 1.10 so the container can resolve current CxxWrap releases.
+COPY --from=julia_lts /usr/local/julia /usr/local/julia
+ENV PATH="/usr/local/julia/bin:${PATH}"
 
 # Install basic packages on default environment
 RUN julia -e 'using Pkg; Pkg.add("Revise")'
